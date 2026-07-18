@@ -4,6 +4,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-display: "Bangers", "Baloo 2", cursive;
+  --font-heading: "Baloo 2", "Nunito", sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -79,38 +82,39 @@
 }
 
 .dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
+  /* RisuCon Squirrel Quest: deep purple #1A0B2E bg, indigo #6B46C1, yellow #FFCC00 */
+  --background: oklch(0.17 0.06 310);
+  --foreground: oklch(0.97 0.01 300);
+  --card: oklch(0.22 0.08 305);
+  --card-foreground: oklch(0.97 0.01 300);
+  --popover: oklch(0.22 0.08 305);
+  --popover-foreground: oklch(0.97 0.01 300);
+  --primary: oklch(0.88 0.17 95);
+  --primary-foreground: oklch(0.2 0.07 310);
+  --secondary: oklch(0.45 0.19 295);
+  --secondary-foreground: oklch(0.97 0.01 300);
+  --muted: oklch(0.27 0.08 305);
+  --muted-foreground: oklch(0.75 0.04 300);
+  --accent: oklch(0.45 0.19 295);
+  --accent-foreground: oklch(0.97 0.01 300);
+  --destructive: oklch(0.55 0.2 25);
+  --destructive-foreground: oklch(0.97 0.01 300);
+  --border: oklch(0.38 0.13 300);
+  --input: oklch(0.3 0.1 305);
+  --ring: oklch(0.88 0.17 95);
+  --chart-1: oklch(0.88 0.17 95);
+  --chart-2: oklch(0.55 0.22 295);
+  --chart-3: oklch(0.7 0.18 340);
+  --chart-4: oklch(0.65 0.2 260);
+  --chart-5: oklch(0.8 0.15 60);
+  --sidebar: oklch(0.2 0.07 308);
+  --sidebar-foreground: oklch(0.97 0.01 300);
+  --sidebar-primary: oklch(0.88 0.17 95);
+  --sidebar-primary-foreground: oklch(0.2 0.07 310);
+  --sidebar-accent: oklch(0.45 0.19 295);
+  --sidebar-accent-foreground: oklch(0.97 0.01 300);
+  --sidebar-border: oklch(0.38 0.13 300);
+  --sidebar-ring: oklch(0.88 0.17 95);
 }
 
 @layer base {
@@ -118,7 +122,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans;
   }
   button:not(:disabled),
   [role="button"]:not([aria-disabled="true"]),
@@ -173,5 +177,107 @@
       padding-right: 2rem;
       max-width: 1280px; /* Standard content width */
     }
+  }
+}
+
+/* ---------- RisuCon Squirrel Quest custom styles ---------- */
+
+.font-display {
+  font-family: "Bangers", "Baloo 2", cursive;
+  letter-spacing: 0.04em;
+}
+
+.font-heading {
+  font-family: "Baloo 2", "Nunito", sans-serif;
+}
+
+/* Halftone manga dot texture */
+.halftone {
+  background-image: radial-gradient(oklch(0.45 0.19 295 / 0.28) 1.2px, transparent 1.2px);
+  background-size: 18px 18px;
+}
+
+/* Manga speed-line radial burst (subtle, decorative) */
+.speedlines {
+  background: repeating-conic-gradient(
+    from 0deg,
+    oklch(0.45 0.19 295 / 0.1) 0deg 2deg,
+    transparent 2deg 8deg
+  );
+}
+
+/* Neon glow helpers */
+.glow-yellow {
+  box-shadow:
+    0 0 18px oklch(0.88 0.17 95 / 0.55),
+    0 0 42px oklch(0.88 0.17 95 / 0.25);
+}
+
+.glow-purple {
+  box-shadow:
+    0 0 16px oklch(0.55 0.22 295 / 0.5),
+    0 0 40px oklch(0.55 0.22 295 / 0.22);
+}
+
+.text-glow-yellow {
+  text-shadow:
+    0 0 14px oklch(0.88 0.17 95 / 0.6),
+    0 3px 0 oklch(0.5 0.16 25);
+}
+
+/* Floating idle animation for hero mascot / acorns */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes float-soft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .animate-float {
+    animation: float-soft 3.5s ease-in-out infinite;
+  }
+  .animate-float-slow {
+    animation: float-soft 5s ease-in-out infinite;
+  }
+  @keyframes sparkle-pulse {
+    0%, 100% { opacity: 0.65; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.18); }
+  }
+  .animate-sparkle {
+    animation: sparkle-pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes acorn-pop {
+    0% { transform: scale(0.95); }
+    60% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+  }
+  .animate-acorn-pop {
+    animation: acorn-pop 0.45s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up {
+    animation: fade-up 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+}
+
+/* Big chunky CTA press feedback */
+.btn-press {
+  transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.btn-press:active {
+  transform: scale(0.96);
+}
+
+/* Print styles for the QR sheet */
+@media print {
+  body {
+    background: white !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-page {
+    page-break-after: always;
   }
 }

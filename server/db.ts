@@ -1,6 +1,14 @@
-import { eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertUser, users } from "../drizzle/schema";
+import {
+  chapters,
+  chatMessages,
+  gameProgress,
+  InsertChatMessage,
+  InsertUser,
+  stories,
+  users,
+} from "../drizzle/schema";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -89,4 +97,119 @@ export async function getUserByOpenId(openId: string) {
   return result.length > 0 ? result[0] : undefined;
 }
 
-// TODO: add feature queries here as your schema grows.
+// ---------------------------------------------------------------------------
+// Stories & chapters (content is fully database-driven)
+// ---------------------------------------------------------------------------
+
+export async function listStories() {
+  const db = await getDb();
+  if (!db) return [];
+  return db
+    .select()
+    .from(stories)
+    .orderBy(asc(stories.sortOrder), asc(stories.id));
+}
+
+export async function getStoryBySlug(slug: string) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const rows = await db.select().from(stories).where(eq(stories.slug, slug)).limit(1);
+  return rows[0];
+}
+
+export async function getChaptersByStoryId(storyId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db
+    .select()
+    .from(chapters)
+    .where(eq(chapters.storyId, storyId))
+    .orderBy(asc(chapters.chapterNumber));
+}
+
+export async function getChapter(storyId: number, chapterNumber: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const rows = await db
+    .select()
+    .from(chapters)
+    .where(and(eq(chapters.storyId, storyId), eq(chapters.chapterNumber, chapterNumber)))
+    .limit(1);
+  return rows[0];
+}
+
+// ---------------------------------------------------------------------------
+// Game progress
+// ---------------------------------------------------------------------------
+
+export async function getProgress(userId: number, storyId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const rows = await db
+    .select()
+    .from(gameProgress)
+    .where(and(eq(gameProgress.userId, userId), eq(gameProgress.storyId, storyId)))
+    .limit(1);
+  return rows[0];
+}
+
+export async function listUserProgress(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(gameProgress).where(eq(gameProgress.userId, userId));
+}
+
+export async function ensureProgress(userId: number, storyId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const existing = await getProgress(userId, storyId);
+  if (existing) return existing;
+  await db.insert(gameProgress).values({
+    userId,
+    storyId,
+    currentChapter: 1,
+    completedChapters: "[]",
+    completed: false,
+  });
+  return getProgress(userId, storyId);
+}
+
+export async function updateProgress(
+  userId: number,
+  storyId: number,
+  data: { currentChapter?: number; completedChapters?: string; completed?: boolean },
+) {
+  const db = await getDb();
+  if (!db) return undefined;
+  await db
+    .update(gameProgress)
+    .set(data)
+    .where(and(eq(gameProgress.userId, userId), eq(gameProgress.storyId, storyId)));
+  return getProgress(userId, storyId);
+}
+
+// ---------------------------------------------------------------------------
+// Chat history
+// ---------------------------------------------------------------------------
+
+export async function getChatHistory(userId: number, storyId: number, chapterNumber: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db
+    .select()
+    .from(chatMessages)
+    .where(
+      and(
+        eq(chatMessages.userId, userId),
+        eq(chatMessages.storyId, storyId),
+        eq(chatMessages.chapterNumber, chapterNumber),
+      ),
+    )
+    .orderBy(asc(chatMessages.id));
+}
+
+export async function insertChatMessage(msg: InsertChatMessage) {
+  const db = await getDb();
+  if (!db) return;
+  await db.insert(chatMessages).values(msg);
+}

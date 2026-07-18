@@ -5,12 +5,20 @@ import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
+import Stories from "./pages/Stories";
+import Adventure from "./pages/Adventure";
+import QuestMap from "./pages/QuestMap";
+import QRCodes from "./pages/QRCodes";
 
 function Router() {
-  // make sure to consider if you need authentication for certain routes
   return (
     <Switch>
       <Route path={"/"} component={Home} />
+      <Route path={"/adventures"} component={Stories} />
+      <Route path={"/adventure/:storySlug"} component={Adventure} />
+      <Route path={"/adventure/:storySlug/:chapterNumber"} component={Adventure} />
+      <Route path={"/map"} component={QuestMap} />
+      <Route path={"/qr-codes"} component={QRCodes} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />
@@ -27,7 +35,7 @@ function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider
-        defaultTheme="light"
+        defaultTheme="dark"
         // switchable
       >
         <TooltipProvider>

@@ -1,5 +1,13 @@
 {
   "version": "7",
   "dialect": "mysql",
-  "entries": []
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1784335649876,
+      "tag": "0000_superb_firestar",
+      "breakpoints": true
+    }
+  ]
 }
